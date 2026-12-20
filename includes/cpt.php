@@ -117,3 +117,84 @@ function bbc_basketplan_admin_team_filter_query($query) {
     )));
     return $query;
 }
+
+add_filter('manage_match_posts_columns', 'bbc_basketplan_match_columns');
+function bbc_basketplan_match_columns($columns) {
+    $new = array();
+    foreach ($columns as $key => $label) {
+        $new[$key] = $label;
+        if ($key === 'title') {
+            $new['bbc_date']   = __('Date', 'bbc-coss-basketplan');
+            $new['bbc_time']   = __('Heure', 'bbc-coss-basketplan');
+            $new['bbc_teams']  = __('Match', 'bbc-coss-basketplan');
+            $new['bbc_hall']   = __('Salle', 'bbc-coss-basketplan');
+            $new['bbc_result'] = __('Score', 'bbc-coss-basketplan');
+            $new['bbc_status'] = __('Statut', 'bbc-coss-basketplan');
+        }
+    }
+    return $new;
+}
+
+add_action('manage_match_posts_custom_column', 'bbc_basketplan_match_column', 10, 2);
+function bbc_basketplan_match_column($column, $post_id) {
+    switch ($column) {
+        case 'bbc_date':
+            echo esc_html(get_post_meta($post_id, 'bbc_date', true));
+            break;
+        case 'bbc_time':
+            echo esc_html(get_post_meta($post_id, 'bbc_time', true));
+            break;
+        case 'bbc_teams':
+            echo esc_html(get_post_meta($post_id, 'bbc_home', true) . ' - ' . get_post_meta($post_id, 'bbc_away', true));
+            break;
+        case 'bbc_hall':
+            echo esc_html(get_post_meta($post_id, 'bbc_hall', true));
+            break;
+        case 'bbc_result':
+            echo esc_html(get_post_meta($post_id, 'bbc_result', true));
+            break;
+        case 'bbc_status':
+            echo esc_html(get_post_meta($post_id, 'bbc_status', true));
+            break;
+    }
+}
+
+add_action('add_meta_boxes', 'bbc_basketplan_add_match_meta_box');
+function bbc_basketplan_add_match_meta_box() {
+    add_meta_box(
+        'bbc_match_details',
+        __('Détails du match (lecture seule — la création/modification se fait via l\'API REST)', 'bbc-coss-basketplan'),
+        'bbc_basketplan_render_match_meta_box',
+        'match',
+        'normal',
+        'high'
+    );
+}
+
+function bbc_basketplan_render_match_meta_box($post) {
+    $labels = array(
+        'match_id' => __('ID match', 'bbc-coss-basketplan'),
+        'team'     => __('Équipe', 'bbc-coss-basketplan'),
+        'game_no'  => __('N° de match', 'bbc-coss-basketplan'),
+        'league'   => __('Ligue', 'bbc-coss-basketplan'),
+        'round'    => __('Tour', 'bbc-coss-basketplan'),
+        'date'     => __('Date', 'bbc-coss-basketplan'),
+        'time'     => __('Heure', 'bbc-coss-basketplan'),
+        'home'     => __('Recevant', 'bbc-coss-basketplan'),
+        'away'     => __('Visiteur', 'bbc-coss-basketplan'),
+        'is_home'  => __('Club recevant ?', 'bbc-coss-basketplan'),
+        'hall'     => __('Salle', 'bbc-coss-basketplan'),
+        'result'   => __('Score', 'bbc-coss-basketplan'),
+        'status'   => __('Statut', 'bbc-coss-basketplan'),
+    );
+    echo '<dl style="display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;">';
+    foreach ($labels as $field => $label) {
+        $value = get_post_meta($post->ID, 'bbc_' . $field, true);
+        if ($field === 'is_home') {
+            $value = $value === '1' ? __('oui (à domicile)', 'bbc-coss-basketplan')
+                : ($value === '0' ? __('non (à l\'extérieur)', 'bbc-coss-basketplan') : '—');
+        }
+        printf('<dt><strong>%s</strong></dt><dd>%s</dd>', esc_html($label), esc_html($value));
+    }
+    echo '</dl>';
+}
