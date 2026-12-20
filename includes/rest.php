@@ -9,12 +9,6 @@ function bbc_basketplan_register_routes() {
         'methods'             => WP_REST_Server::CREATABLE,
         'callback'            => 'bbc_basketplan_upsert_matches',
         'permission_callback' => 'bbc_basketplan_rest_permission',
-        'args'                => array(
-            'matches' => array(
-                'required' => true,
-                'type'     => array('object', 'array'),
-            ),
-        ),
     ));
 }
 
