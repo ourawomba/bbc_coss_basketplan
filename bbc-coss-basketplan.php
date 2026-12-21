@@ -2,7 +2,7 @@
 /**
  * Plugin Name: BBC Basketplan
  * Description: Affiche les matchs du club depuis la base WordPress, synchronisés par le Raspberry Pi collecteur via l'API REST (flux unidirectionnel Pi -> WordPress).
- * Version: 1.1.2
+ * Version: 1.1.3
  * Requires PHP: 7.4
  * Text Domain: bbc-coss-basketplan
  * Domain Path: /languages
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('BBC_BASKETPLAN_VERSION', '1.1.2');
+define('BBC_BASKETPLAN_VERSION', '1.1.3');
 define('BBC_BASKETPLAN_PLUGIN_FILE', __FILE__);
 define('BBC_BASKETPLAN_PLUGIN_DIR', plugin_dir_path(__FILE__));
 
