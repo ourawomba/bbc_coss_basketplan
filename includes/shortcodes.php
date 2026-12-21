@@ -85,8 +85,8 @@ function bbc_basketplan_render_row($match, $labels) {
     $opponent = bbc_basketplan_opponent_and_venue($match);
     $cells = array();
     $cells[] = esc_html(bbc_basketplan_format_date($match['date'], $match['time']));
+    $cells[] = esc_html($match['team']);
     $cells[] = esc_html($opponent['opponent']);
-    $cells[] = $opponent['venue'] !== '' ? esc_html($opponent['venue']) : '';
     if ($match['status'] === 'programme') {
         $cells[] = $match['hall'] !== '' ? esc_html($match['hall']) : '';
     } else {
@@ -103,8 +103,8 @@ function bbc_basketplan_render_row($match, $labels) {
 function bbc_basketplan_render_table($matches, $show_score_header) {
     $labels = array(
         __('Date', 'bbc-coss-basketplan'),
+        __('Équipe', 'bbc-coss-basketplan'),
         __('Adversaire', 'bbc-coss-basketplan'),
-        __('Lieu', 'bbc-coss-basketplan'),
         $show_score_header ? __('Score', 'bbc-coss-basketplan') : __('Salle', 'bbc-coss-basketplan'),
     );
     $html = '<table class="bbc-matchs-table">';
