@@ -115,6 +115,9 @@ function bbc_basketplan_render_table($matches, $show_score_header) {
 
 add_shortcode('matchs_equipe', 'bbc_basketplan_shortcode_matchs_equipe');
 function bbc_basketplan_shortcode_matchs_equipe($atts) {
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return '';
+    }
     $atts = shortcode_atts(array(
         'team'   => '',
         'limit'  => 10,
@@ -181,6 +184,9 @@ function bbc_basketplan_shortcode_matchs_equipe($atts) {
 
 add_shortcode('semaine_club', 'bbc_basketplan_shortcode_semaine_club');
 function bbc_basketplan_shortcode_semaine_club($atts) {
+    if (is_admin() || (defined('REST_REQUEST') && REST_REQUEST)) {
+        return '';
+    }
     $atts = shortcode_atts(array(), $atts, 'semaine_club');
 
     $monday = date('Y-m-d', strtotime('monday this week'));
