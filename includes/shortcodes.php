@@ -81,7 +81,7 @@ function bbc_basketplan_opponent_and_venue($match) {
     return array('opponent' => $match['home'] . ' - ' . $match['away'], 'venue' => '');
 }
 
-function bbc_basketplan_render_row($match) {
+function bbc_basketplan_render_row($match, $labels) {
     $opponent = bbc_basketplan_opponent_and_venue($match);
     $cells = array();
     $cells[] = esc_html(bbc_basketplan_format_date($match['date'], $match['time']));
@@ -93,22 +93,28 @@ function bbc_basketplan_render_row($match) {
         $cells[] = $match['result'] !== '' ? esc_html($match['result']) : esc_html__('—', 'bbc-coss-basketplan');
     }
     $html = '<tr class="bbc-matchs-row bbc-matchs-' . esc_attr($match['status']) . '">';
-    foreach ($cells as $cell) {
-        $html .= '<td>' . $cell . '</td>';
+    foreach ($cells as $i => $cell) {
+        $label = isset($labels[$i]) ? $labels[$i] : '';
+        $html .= '<td' . ($label !== '' ? ' data-label="' . esc_attr($label) . '"' : '') . '>' . $cell . '</td>';
     }
     return $html . '</tr>';
 }
 
 function bbc_basketplan_render_table($matches, $show_score_header) {
+    $labels = array(
+        __('Date', 'bbc-coss-basketplan'),
+        __('Adversaire', 'bbc-coss-basketplan'),
+        __('Lieu', 'bbc-coss-basketplan'),
+        $show_score_header ? __('Score', 'bbc-coss-basketplan') : __('Salle', 'bbc-coss-basketplan'),
+    );
     $html = '<table class="bbc-matchs-table">';
     $html .= '<thead><tr>';
-    $html .= '<th>' . esc_html__('Date', 'bbc-coss-basketplan') . '</th>';
-    $html .= '<th>' . esc_html__('Adversaire', 'bbc-coss-basketplan') . '</th>';
-    $html .= '<th>' . esc_html__('Lieu', 'bbc-coss-basketplan') . '</th>';
-    $html .= '<th>' . ($show_score_header ? esc_html__('Score', 'bbc-coss-basketplan') : esc_html__('Salle', 'bbc-coss-basketplan')) . '</th>';
+    foreach ($labels as $label) {
+        $html .= '<th>' . esc_html($label) . '</th>';
+    }
     $html .= '</tr></thead><tbody>';
     foreach ($matches as $match) {
-        $html .= bbc_basketplan_render_row($match);
+        $html .= bbc_basketplan_render_row($match, $labels);
     }
     return $html . '</tbody></table>';
 }
@@ -246,5 +252,12 @@ function bbc_basketplan_print_styles() {
         . '.bbc-matchs-equipe table.bbc-matchs-table thead th { font-weight: 700; border-bottom: 2px solid #bbbbbb; }'
         . '.bbc-semaine-liste { list-style: none; padding-left: 0; font-family: Arial, Helvetica, sans-serif; }'
         . '.bbc-semaine-item { color: #222222; padding: 4px 0; border-bottom: 1px solid #eeeeee; font-family: Arial, Helvetica, sans-serif; font-size: inherit; }'
+        . '@media (max-width: 767px) {'
+        . '.bbc-matchs-equipe table.bbc-matchs-table thead { display: none; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table, .bbc-matchs-equipe table.bbc-matchs-table tbody, .bbc-matchs-equipe table.bbc-matchs-table tr, .bbc-matchs-equipe table.bbc-matchs-table td { display: block; width: 100%; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table tr { margin-bottom: 12px; border: 1px solid #dddddd; padding: 4px 0; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table td { border-bottom: none; text-align: left; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table td::before { content: attr(data-label) ": "; font-weight: 700; }'
+        . '}'
         . '</style>';
 }
