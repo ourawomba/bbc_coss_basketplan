@@ -232,7 +232,7 @@ function bbc_basketplan_shortcode_semaine_club($atts) {
 add_action('wp_head', 'bbc_basketplan_print_styles');
 function bbc_basketplan_print_styles() {
     echo '<style id="bbc-coss-basketplan-styles">'
-        . '.bbc-matchs-equipe, .bbc-semaine-club { color: #222222; font-size: 15px; line-height: 1.5; }'
+        . '.bbc-matchs-equipe, .bbc-semaine-club { color: #222222; }'
         . '.bbc-matchs-title, .bbc-semaine-equipe, .bbc-semaine-periode { color: #222222; }'
         . '.bbc-matchs-table { border-collapse: collapse; width: 100%; color: #222222; }'
         . '.bbc-matchs-table th, .bbc-matchs-table td { padding: 6px 10px; border-bottom: 1px solid #dddddd; text-align: left; color: #222222; }'
