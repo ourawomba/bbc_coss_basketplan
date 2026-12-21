@@ -224,8 +224,7 @@ function bbc_basketplan_shortcode_semaine_club($atts) {
         foreach ($matches as $match) {
             $opponent = bbc_basketplan_opponent_and_venue($match);
             $line = bbc_basketplan_format_date($match['date'], $match['time'])
-                . ' — ' . $opponent['opponent']
-                . ($opponent['venue'] !== '' ? ' (' . $opponent['venue'] . ')' : '');
+                . ' — ' . $opponent['opponent'];
             if ($match['status'] === 'programme') {
                 if ($match['hall'] !== '') {
                     $line .= ' — ' . $match['hall'];
