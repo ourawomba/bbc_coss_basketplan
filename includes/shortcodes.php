@@ -241,9 +241,9 @@ function bbc_basketplan_print_styles() {
         . '.bbc-matchs-equipe, .bbc-semaine-club { color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: inherit; line-height: inherit; }'
         . '.bbc-matchs-title, .bbc-semaine-equipe { color: #222222; font-family: Arial, Helvetica, sans-serif; font-weight: 700; }'
         . '.bbc-semaine-periode { color: #222222; font-family: Arial, Helvetica, sans-serif; }'
-        . '.bbc-matchs-table { border-collapse: collapse; width: 100%; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: inherit; }'
-        . '.bbc-matchs-table th, .bbc-matchs-table td { padding: 6px 10px; border-bottom: 1px solid #dddddd; text-align: left; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: inherit; }'
-        . '.bbc-matchs-table thead th { font-weight: 700; }'
+        . '.bbc-matchs-table { border-collapse: collapse; width: 100%; table-layout: fixed; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: inherit; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table th, .bbc-matchs-equipe table.bbc-matchs-table td { padding: 6px 10px; border-bottom: 1px solid #dddddd; text-align: left; vertical-align: middle; color: #222222; font-family: Arial, Helvetica, sans-serif; font-size: inherit; overflow-wrap: break-word; }'
+        . '.bbc-matchs-equipe table.bbc-matchs-table thead th { font-weight: 700; border-bottom: 2px solid #bbbbbb; }'
         . '.bbc-semaine-liste { list-style: none; padding-left: 0; font-family: Arial, Helvetica, sans-serif; }'
         . '.bbc-semaine-item { color: #222222; padding: 4px 0; border-bottom: 1px solid #eeeeee; font-family: Arial, Helvetica, sans-serif; font-size: inherit; }'
         . '</style>';
