@@ -223,11 +223,11 @@ function bbc_basketplan_shortcode_semaine_club($atts) {
         $html .= '<ul class="bbc-semaine-liste">';
         foreach ($matches as $match) {
             $opponent = bbc_basketplan_opponent_and_venue($match);
-            $line = bbc_basketplan_format_date($match['date'], $match['time'])
-                . ' — ' . $opponent['opponent'];
+            $line = bbc_basketplan_format_date($match['date'], $match['time']);
             if ($match['team'] !== '') {
-                $line = $match['team'] . ' — ' . $line;
+                $line .= ' — ' . $match['team'];
             }
+            $line .= ' — ' . $opponent['opponent'];
             if ($match['status'] === 'programme') {
                 if ($match['hall'] !== '') {
                     $line .= ' — ' . $match['hall'];
